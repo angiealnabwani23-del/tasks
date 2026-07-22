@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8"> 
+        <title>TO-DO LIST</title>
+        <script src="main.js" defer></script>
+        
+        <style>
+            :root{
+                --blue:#1f2937;
+                --purple:#6d28d9;
+            --dark:#111827;
+            --white:rgb(243, 239, 239);
+        }
+        body{
+            background-color:var(--dark) ;
+            min-height: 100vh;
+        margin:5px;
+        }
+        @media(max-width: 768px){
+#container{flex-direction: column;}
+#leftDiv,#rightDiv{
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+}
+#addDiv{
+    flex-direction: column;
+}
+#write{width: 100%;}
+}
+#top-div{
+width: 98%;
+height: 20%;
+display: flex;
+border: 1px solid  var(--dark);
+border-radius:10px ;
+background-color: var(--purple);
+color: var(--white);
+justify-content: space-between;
+padding-left: 10px;
+padding-right: 10px;
+}
+#container{
+    gap:20px;
+    padding:10px;
+}
+
+.top-leftDiv{
+    border:1px solid var(--dark);
+    border-radius: 10px;
+    background-color: var(--blue);
+    color:white;
+    padding-left: 5px;
+    width: 25%;
+    position: absolute;
+    display: block;
+    flex-direction: column;
+    top:15%;
+}
+#squar{
+    border:2px solid #3d495a ;
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    padding: 4px;
+    margin-left: 0px;
+    width: 10px;
+    height: 10px;
+    font-size: 14px;
+    align-items: center;
+}
+.rightDiv{
+    flex:1;
+min-height: 150px;
+margin-left: 30%;
+
+}
+.rightDiv div{
+    border:1px solid var(--blue);
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 10px;
+}
+#add{
+    background-color: var(--purple);
+    color: var(--white);
+    border: 1px solid var(--purple);
+    padding:10px;
+    width: 20%;
+    border-radius: 6px;
+}
+#write{
+    border: 1px solid var(--blue);
+    padding:10px;
+    width: 70%;
+    border-radius: 6px;
+  
+}
+#tasks{
+    border:1px solid var(--blue);
+    border-radius: 10px;
+    gap: 3px;
+    margin-top: 20px;
+    min-height:120px;
+    width: 100%;
+padding: 0px;
+display: block;
+}
+.bot-leftDiv{
+    border:1px solid var(--dark);
+    border-radius: 10px;
+    background-color: var(--blue);
+    color:white;
+    padding: 6px;
+    width: 25%;
+    position: absolute;
+    top: 80%;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+#all,#no-complete,#complete {
+    margin-left: 0px;
+    margin-right: 10px;
+    display: flex;
+    justify-content: space-between;
+align-items: center;
+margin:6px;
+}
+
+#num1 ,#num2,#num3{
+    border: 1px solid #3d495a ;
+    border-radius: 60%;
+    padding: 8px;
+    display: flex;
+    padding-bottom: 2px;
+padding-top: 2px;
+}
+#check{
+    padding: 0px;
+    margin: 0px;
+    justify-content: space-between;
+    border:1px solid #3d495a ;
+    border-radius: 7px;
+    margin: 3px;
+    margin-bottom:0px;
+    }
+#checkRest,#checkcomp{
+display: flex;
+padding: 0px;
+justify-content: space-between;
+align-items: center;
+margin:4px;
+
+}
+#num4{
+    border: none;
+margin-right: 0px;
+padding-bottom: 2px;
+padding-top: 2px;
+}
+#num5{
+    border: none;
+margin-right: 0px;
+padding-bottom: 2px;
+padding-top: 2px;
+}
+#green,#purple{
+    border: 1px solid #36c911 ;
+    background-color:#36c911 ;
+    border-radius: 50%;
+    padding: 2px;
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 0px;
+    margin: 10px;
+    width: 6px;
+    height: 6px;
+
+}
+#purple{
+    border: 1px solid rgb(123, 31, 209);
+background-color: rgb(123, 31, 209);
+ }
+ 
+#div-mode{
+    display: flex;
+justify-content: center;
+align-items: center;
+}
+#mode{
+    width:35px;
+    height:17px;
+    background-color: rgba(250, 251, 253, 0.774);
+    border: 1.5px solid (250, 251, 253, 0.2);
+    border-radius: 7px;
+    margin: 7px;
+}
+#circle-mode{
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 60%;
+    width:16px;
+    height: 17px;
+    display: flex;
+    /*background-color: rgb(160, 218, 238);*/
+}
+#statisDiv{
+    height: 20px;
+    border: 1px solid var(--blue) ;
+    border-radius: 10px;
+    margin-bottom: 0px;
+}
+#color{
+height: 19px;
+border: 1px solid var(--blue) ;
+border-radius: 10px;
+padding: 0px;
+}
+#widthColor{
+    margin: 0px;
+min-width: 1%;
+height: 19px;
+border: 1px solid var(--blue) ;
+border-radius: 15px;
+}
+#number{
+    font-size: 20px;
+margin: 10px;
+}
+.div{
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+width: 90%;
+margin-left: 2%;
+margin-bottom:15px ;
+
+}
+.del{
+justify-content: end;
+font-weight: 1000px;
+font-size: 30px;
+color:rgb(201, 9, 9);
+margin-left:56%;
+position: absolute;
+}
+.icon{
+    margin-left: 50%;
+    width: 30px;
+height: 30px;
+border: 1px solid var(--blue);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+position: absolute;
+}
+.icon svg{
+    border: 1px solid var(--blue);
+border-radius: 50%;
+    width: 30px;
+height: 30px;
+    background-color:#22C55E;
+    color:white;}
+.empty{
+    margin-left: 50%;
+    width: 30px;
+height: 30px;
+border: 2px solid var(--blue);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+position: absolute;  
+ 
+}
+.light{
+    background-color: white;
+    color:black;
+}
+.dark{
+    background-color:var(--blue);
+    color:white;   
+}
+.task-text{
+color:white;
+}
+body.light .task-text{
+    color:black;
+}
+</style>
+</head>
+<body>
+
+<div id="top-div">
+    <p>☑️ My Tasks</p>
+    <div id="div-mode">
+        <p id="statueMode">
+            Dark Mode 🌙
+    <div id="mode">
+    <div id="circle-mode"></div>
+    </div> 
+        </p></div>
+</div>
+<div id="container">
+<div class="rightDiv">
+    <div>
+    <input placeholder="Write A New Task...." id="write" type="text">
+    <input  id="add" type="submit" value="+  Add Task">
+</div>
+<div id="tasks"></div>
+</div>
+<div id="leftDiv">
+<div class="top-leftDiv">
+<p>Filters</p>
+<div id="all"><p>All Tasks </p> <div id="num1">0</div></div>
+<div id="no-complete"><div><div id="squar"></div><p>​Rest Tasks</p></div> <div id="num2">0</div></div>
+<div id="complete"><div><div id="squar">✔</div><p> Completed Tasks</p></div><div id="num3">0</div></div>
+</div>
+<div class="bot-leftDiv">
+<p>Statistics</p>
+<div id="statisDiv">
+   <div id="color"> <div id="widthColor"></div> </div>
+<p id="number">0%</p>
+</div>
+<!-- <div id="color"></div> -->
+<div id="check">
+    <div id="checkcomp"><div><div id="green"></div><p>Completed</p></div><div id="num4">0</div></div>
+    <div id="checkRest"><div><div id="purple"></div><p>Rest</p></div><div id="num5">0</div></div>
+</div>
+</div>
+</div>
+</div>
+</body>
+<script src="https://unpkg.com/lucide@latest"></script>
+        <script>
+        lucide.createIcons()
+</script>
+</html>
